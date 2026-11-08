@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef } from "react";
 import "./Experience.css";
 
@@ -11,12 +12,6 @@ const Experience = () => {
 
     const timelineItems =
       timeline.querySelectorAll(".timeline-item");
-
-    const observerOptions = {
-      root: null,
-      rootMargin: "0px",
-      threshold: 0.2,
-    };
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -37,28 +32,23 @@ const Experience = () => {
           }
         });
       },
-      observerOptions
+      {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.2,
+      }
     );
 
     timelineItems.forEach((item, index) => {
-      item.setAttribute(
-        "data-delay",
-        `${index * 0.15}s`
-      );
-
+      item.setAttribute("data-delay", `${index * 0.15}s`);
       observer.observe(item);
     });
 
-    return () => {
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <section
-      id="experience"
-      className="experience-section"
-    >
+    <section id="experience" className="experience-section">
       <div className="experience-container">
 
         {/* Header */}
@@ -72,17 +62,15 @@ const Experience = () => {
           </h2>
 
           <p className="experience-subtitle">
-            A track record of maintaining network integrity,
-            troubleshooting complex issues, and supporting
-            scalable infrastructure.
+            Experienced in ISP network operations, core and access
+            infrastructure, routing, bandwidth management, network
+            monitoring, and enterprise technical support.
           </p>
         </div>
 
         {/* Timeline */}
-        <div
-          ref={timelineRef}
-          className="timeline-wrapper"
-        >
+        <div ref={timelineRef} className="timeline-wrapper">
+
           <div className="timeline-line"></div>
 
           {/* Experience 1 */}
@@ -94,7 +82,7 @@ const Experience = () => {
             <div className="timeline-content">
 
               <span className="timeline-date">
-                Feb 2022 - Present
+                February 2022 – Present
               </span>
 
               <div className="timeline-role">
@@ -107,16 +95,76 @@ const Experience = () => {
                 </h4>
               </div>
 
-              <p className="timeline-desc">
-                Network Administration, diagnosing problems,
-                configuring infrastructure, and performing
-                Ping/Traceroute diagnostics.
-              </p>
+              <div className="timeline-details">
+
+                <p className="timeline-desc">
+                  <strong>Core & Access Device Configuration:</strong>{" "}
+                  Configured, managed, and troubleshot enterprise
+                  routers, core switches, and access devices to
+                  establish a stable and reliable network infrastructure.
+                </p>
+
+                <p className="timeline-desc">
+                  <strong>Corporate Client & Reseller Maintenance:</strong>{" "}
+                  Managed corporate client infrastructures and
+                  maintained reseller device operations, ensuring
+                  continuous uptime, high availability, and seamless
+                  service delivery.
+                </p>
+
+                <p className="timeline-desc">
+                  <strong>P2P Client & Upstream Communication:</strong>{" "}
+                  Implemented Point-to-Point (P2P) wireless/fiber
+                  connectivity for clients and managed upstream
+                  communication to optimize routing paths and
+                  minimize latency.
+                </p>
+
+                <p className="timeline-desc">
+                  <strong>Core Routing & Bandwidth Provisioning:</strong>{" "}
+                  Managed dynamic routing protocols (OSPF, BGP)
+                  and configured MikroTik BRAS, PPPoE servers,
+                  and dynamic bandwidth queuing for optimal performance.
+                </p>
+
+                <p className="timeline-desc">
+                  <strong>FTTx & OLT Infrastructure Support:</strong>{" "}
+                  Assisted in managing PON/OLT architectures,
+                  tracking optical power levels (Tx/Rx dBm),
+                  and coordinating with field engineering teams
+                  for end-to-end link troubleshooting.
+                </p>
+
+                <p className="timeline-desc">
+                  <strong>Network Monitoring & Troubleshooting:</strong>{" "}
+                  Monitored real-time network health, traffic telemetry,
+                  and link capacity using Cacti and The Dude,
+                  performing rapid Ping/Traceroute diagnostics to
+                  resolve fiber cuts, packet loss, and downtime issues.
+                </p>
+
+                <p className="timeline-desc">
+                  <strong>Network Security & Failover:</strong>{" "}
+                  Implemented firewall filtering, DoS mitigation,
+                  NAT/PAT, and Multi-WAN load balancing with
+                  automated failover rules to secure enterprise
+                  infrastructure.
+                </p>
+
+              </div>
 
               <div className="experience-tags">
-                <span>NOC</span>
-                <span>Network Administration</span>
-                <span>Troubleshooting</span>
+                <span>NOC Operations</span>
+                <span>OSPF</span>
+                <span>BGP</span>
+                <span>MikroTik</span>
+                <span>BRAS / PPPoE</span>
+                <span>OLT / FTTx</span>
+                <span>Cacti</span>
+                <span>The Dude</span>
+                <span>Network Security</span>
+                <span>Load Balancing</span>
+                <span>P2P Connectivity</span>
               </div>
 
             </div>
@@ -131,7 +179,7 @@ const Experience = () => {
             <div className="timeline-content">
 
               <span className="timeline-date">
-                Aug 2021 - Dec 2021
+                August 2021 – December 2021
               </span>
 
               <div className="timeline-role">
@@ -144,16 +192,32 @@ const Experience = () => {
                 </h4>
               </div>
 
-              <p className="timeline-desc">
-                Provided client support using AnyDesk and
-                TeamViewer while collaborating with the
-                network team to resolve technical issues.
-              </p>
+              <div className="timeline-details">
+
+                <p className="timeline-desc">
+                  <strong>Client Technical Support & Diagnostics:</strong>{" "}
+                  Provided remote technical support and client
+                  troubleshooting using remote desktop management
+                  tools such as AnyDesk and TeamViewer.
+                </p>
+
+                <p className="timeline-desc">
+                  <strong>Escalation & Cross-Functional Collaboration:</strong>{" "}
+                  Collaborated closely with senior network and
+                  systems engineering teams to diagnose, escalate,
+                  and resolve complex client-side connectivity and
+                  hardware issues promptly.
+                </p>
+
+              </div>
 
               <div className="experience-tags">
                 <span>Technical Support</span>
                 <span>AnyDesk</span>
                 <span>TeamViewer</span>
+                <span>Troubleshooting</span>
+                <span>Client Support</span>
+                <span>Remote Assistance</span>
               </div>
 
             </div>

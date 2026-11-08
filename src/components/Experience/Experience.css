@@ -456,3 +456,44 @@
     font-size: 11px;
   }
 }
+
+
+
+/* =========================
+   EXPERIENCE DETAILS
+========================= */
+
+.timeline-details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.timeline-details .timeline-desc {
+  text-align: left;
+}
+
+.timeline-details .timeline-desc strong {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+/* Better text spacing */
+
+.timeline-desc {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+/* Mobile optimization */
+
+@media (max-width: 480px) {
+  .timeline-details {
+    gap: 12px;
+  }
+
+  .timeline-details .timeline-desc {
+    line-height: 1.65;
+  }
+}
