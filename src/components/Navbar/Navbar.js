@@ -428,6 +428,18 @@ const Navbar = () => {
                   Skill Map
                 </Link>
 
+                <a
+                  href="https://olt-configuration.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handlePremiumClick}
+                >
+                  <span className="premium-icon">
+                    ⚙️
+                  </span>
+                  Olt-Configure
+                </a>
+
               </div>
             </div>
           )}
