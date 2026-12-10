@@ -1,0 +1,30 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "registrationRequests": {
+      ".indexOn": ["email", "createdAt", "authUid"]
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "name": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+        },
+        "email": {
+          ".write": "auth != null && auth.uid === $uid && ((!data.exists() && newData.val() === auth.token.email) || (data.exists() && newData.val() === data.val()))",
+          ".validate": "newData.isString() && newData.val().length <= 254"
+        },
+        "role": {
+          ".write": false,
+          ".validate": "newData.isString() && (newData.val() === 'Admin' || newData.val() === 'User')"
+        },
+        "photoURL": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length <= 200000"
+        }
+      }
+    }
+  }
+}

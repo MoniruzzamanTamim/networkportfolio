@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { auth } from "../../firebase/firebase";
 import profileImage from "../../assets/Image/me-1.jpg";
@@ -88,6 +88,10 @@ const Login = () => {
 							<span className="login-button__arrow">-&gt;</span>
 						</button>
 					</form>
+
+					<p className="login-access-link">
+						Need an account? <Link to="/register">Request access</Link>
+					</p>
 
 					<div className="login-footer-note">
 						<span className="login-footer-note__dot" />

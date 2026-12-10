@@ -146,6 +146,22 @@
   font-size: 0.8rem;
 }
 
+.login-access-link {
+  margin: 18px 0 0;
+  color: #71807a;
+  font-size: 0.76rem;
+}
+
+.login-access-link a {
+  color: #76920b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login-access-link a:hover {
+  text-decoration: underline;
+}
+
 .login-footer-note {
   display: flex;
   align-items: center;

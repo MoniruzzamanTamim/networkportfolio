@@ -36,8 +36,8 @@ const tools = [
 ];
 
 const PremiumDashboard = () => {
-  const { user } = useAuth();
-  const displayName = user?.displayName || user?.email?.split("@")[0] || "Network operator";
+  const { user, profile } = useAuth();
+  const displayName = profile?.name || user?.displayName || user?.email?.split("@")[0] || "Network operator";
 
   return (
     <main className="premium-dashboard">

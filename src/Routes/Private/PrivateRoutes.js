@@ -10,6 +10,9 @@ import BDIXSpeedTestPage from "../../components/Services/SpeedTest/WithBackendSe
 import SNMPPage from "../../Premium-Component/SNMPServer/SNMPServer";
 import CactiPage from "../../Premium-Component/CactiInstallation/CactiInstallation";
 import SkillMapPage from "../../components/Skill/SkillRoadmap/SkillRoadmap";
+import ProfilePage from "../../Pages/Profile/Profile";
+import AdminRegistrationRequestsPage from "../../Pages/AdminRegistrationRequests/AdminRegistrationRequests";
+import AdminCurrentUsersPage from "../../Pages/AdminCurrentUsers/AdminCurrentUsers";
 
 const ProtectedPage = ({ children }) => (
   <ProtectedRoute>{children}</ProtectedRoute>
@@ -17,6 +20,30 @@ const ProtectedPage = ({ children }) => (
 
 const PrivateRoutes = () => (
   <>
+    <Route
+      path="/admin/registration-requests"
+      element={
+        <ProtectedPage>
+          <AdminRegistrationRequestsPage />
+        </ProtectedPage>
+      }
+    />
+    <Route
+      path="/admin/current-users"
+      element={
+        <ProtectedPage>
+          <AdminCurrentUsersPage />
+        </ProtectedPage>
+      }
+    />
+    <Route
+      path="/profile"
+      element={
+        <ProtectedPage>
+          <ProfilePage />
+        </ProtectedPage>
+      }
+    />
     <Route
       path="/premium"
       element={

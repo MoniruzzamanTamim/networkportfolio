@@ -1,5 +1,7 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./Navbar.css";
+import VisitorInfoPanel from "../VisitorInfoPanel/VisitorInfoPanel";
+import profileImage from "../../assets/Image/me-1.jpg";
 
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../Auth/AuthContext";
@@ -7,12 +9,19 @@ import { useAuth } from "../../Auth/AuthContext";
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [premiumOpen, setPremiumOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [activeLink, setActiveLink] = useState("#home");
+  const accountMenuRef = useRef(null);
 
-  const { user, logout } = useAuth();
+  const { user, profile, logout } = useAuth();
 
   const navigate = useNavigate();
   const location = useLocation();
+  const displayName = profile?.name || user?.displayName || user?.email?.split("@")[0] || "Network operator";
+  const adminEmail = process.env.REACT_APP_ADMIN_EMAIL?.trim().toLowerCase();
+  const isAdmin = Boolean(adminEmail && user?.email?.toLowerCase() === adminEmail);
+  const accountRole = profile?.role || (isAdmin ? "Admin" : "User");
+  const avatarUrl = profile?.photoURL || user?.photoURL || (isAdmin ? profileImage : "");
 
   /*
    * Public navigation links
@@ -29,6 +38,27 @@ const Navbar = () => {
     ],
     []
   );
+
+  useEffect(() => {
+    if (!accountMenuOpen) return undefined;
+
+    const closeAccountMenu = (event) => {
+      if (!accountMenuRef.current?.contains(event.target)) {
+        setAccountMenuOpen(false);
+      }
+    };
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setAccountMenuOpen(false);
+    };
+
+    document.addEventListener("mousedown", closeAccountMenu);
+    window.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      document.removeEventListener("mousedown", closeAccountMenu);
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [accountMenuOpen]);
 
   /*
    * Premium menu items
@@ -104,6 +134,7 @@ const Navbar = () => {
 
     setIsOpen(false);
     setPremiumOpen(false);
+    setAccountMenuOpen(false);
 
     /*
      * If already on homepage,
@@ -146,6 +177,7 @@ const Navbar = () => {
 
     setIsOpen(false);
     setPremiumOpen(false);
+    setAccountMenuOpen(false);
     setActiveLink("#home");
 
     if (location.pathname === "/") {
@@ -161,6 +193,7 @@ const Navbar = () => {
   const handleLogin = () => {
     setIsOpen(false);
     setPremiumOpen(false);
+    setAccountMenuOpen(false);
 
     navigate("/login");
   };
@@ -174,6 +207,7 @@ const Navbar = () => {
 
       setIsOpen(false);
       setPremiumOpen(false);
+      setAccountMenuOpen(false);
 
       navigate("/");
     } catch (error) {
@@ -187,6 +221,7 @@ const Navbar = () => {
   const handlePremiumClick = () => {
     setIsOpen(false);
     setPremiumOpen(false);
+    setAccountMenuOpen(false);
   };
 
   /*
@@ -195,6 +230,7 @@ const Navbar = () => {
   const toggleMenu = () => {
     setIsOpen((prev) => !prev);
     setPremiumOpen(false);
+    setAccountMenuOpen(false);
   };
 
   /*
@@ -202,6 +238,12 @@ const Navbar = () => {
    */
   const togglePremium = () => {
     setPremiumOpen((prev) => !prev);
+    setAccountMenuOpen(false);
+  };
+
+  const toggleAccountMenu = () => {
+    setAccountMenuOpen((prev) => !prev);
+    setPremiumOpen(false);
   };
 
   return (
@@ -444,6 +486,8 @@ const Navbar = () => {
             </div>
           )}
 
+          <VisitorInfoPanel />
+
           {/* =========================
               AUTH BUTTON
           ========================== */}
@@ -451,19 +495,99 @@ const Navbar = () => {
           {!user ? (
             <button
               type="button"
-              className="navbar-login-button"
+              className="navbar-login-button navbar-login-button--premium"
               onClick={handleLogin}
             >
               Login
             </button>
           ) : (
-            <button
-              type="button"
-              className="navbar-login-button logout-button"
-              onClick={handleLogout}
-            >
-              Logout
-            </button>
+            <div className={`navbar-account-menu${accountMenuOpen ? " is-open" : ""}`} ref={accountMenuRef}>
+              <button
+                type="button"
+                className="navbar-account-trigger"
+                onClick={toggleAccountMenu}
+                aria-label={`Open ${displayName} account menu`}
+                aria-expanded={accountMenuOpen}
+                aria-controls="navbar-account-dropdown"
+              >
+                {avatarUrl ? (
+                  <img src={avatarUrl} alt="" className="navbar-account-avatar" />
+                ) : (
+                  <span className="navbar-account-avatar navbar-account-avatar--initials" aria-hidden="true">
+                    {displayName.slice(0, 1).toUpperCase()}
+                  </span>
+                )}
+                <span className="navbar-account-trigger__arrow" aria-hidden="true">▾</span>
+              </button>
+
+              {accountMenuOpen && (
+                <div className="navbar-account-dropdown" id="navbar-account-dropdown">
+                  <div className="navbar-account-dropdown__identity">
+                    {avatarUrl ? (
+                      <img
+                        src={avatarUrl}
+                        alt=""
+                        className="navbar-account-avatar navbar-account-avatar--large"
+                      />
+                    ) : (
+                      <span className="navbar-account-avatar navbar-account-avatar--large navbar-account-avatar--initials" aria-hidden="true">
+                        {displayName.slice(0, 1).toUpperCase()}
+                      </span>
+                    )}
+                    <div>
+                      <strong>{displayName}</strong>
+                      <span>{user.email || "Signed-in account"}</span>
+                      <span className="navbar-account-dropdown__role">{accountRole}</span>
+                    </div>
+                  </div>
+                  <Link
+                    to="/profile"
+                    className="navbar-account-dropdown__profile"
+                    onClick={() => {
+                      setAccountMenuOpen(false);
+                      setIsOpen(false);
+                    }}
+                  >
+                    <span aria-hidden="true">◎</span>
+                    My Profile
+                  </Link>
+                  {isAdmin && (
+                    <Link
+                      to="/admin/registration-requests"
+                      className="navbar-account-dropdown__profile"
+                      onClick={() => {
+                        setAccountMenuOpen(false);
+                        setIsOpen(false);
+                      }}
+                    >
+                      <span aria-hidden="true">⌁</span>
+                      Registration requests
+                    </Link>
+                  )}
+                  {isAdmin && (
+                    <Link
+                      to="/admin/current-users"
+                      className="navbar-account-dropdown__profile"
+                      onClick={() => {
+                        setAccountMenuOpen(false);
+                        setIsOpen(false);
+                      }}
+                    >
+                      <span aria-hidden="true">◉</span>
+                      Current Users
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    className="navbar-account-dropdown__logout"
+                    onClick={handleLogout}
+                  >
+                    <span aria-hidden="true">↪</span>
+                    Logout
+                  </button>
+                </div>
+              )}
+            </div>
           )}
 
         </div>
