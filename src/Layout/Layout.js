@@ -21,8 +21,8 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     minHeight: '100vh',
-    backgroundColor: '#0b1120',
-    color: '#ffffff',
+    backgroundColor: 'var(--theme-background)',
+    color: 'var(--theme-text)',
   },
   main: {
     flex: 1,

@@ -46,7 +46,7 @@ const Skills = () => {
           <span className="skills-label">TECHNICAL SKILLS</span>
           <h2 className="skills-title">Technical Arsenal</h2>
           <p className="skills-description">
-            Proficient in managing enterprise networks, routing protocols, Linux servers, and web technologies.
+            Enterprise and ISP networking, FTTx access, Linux services, monitoring, and network tools.
           </p>
         </div>
 
@@ -65,14 +65,19 @@ const Skills = () => {
               </svg>
             </div>
             <h3 className="card-title">Routing & Switching</h3>
+            <p className="skill-card-description">
+              Enterprise and ISP routing, segmentation, and resilient switching.
+            </p>
             <ul className="skill-tags">
               <li className="tag">OSPF</li>
               <li className="tag">BGP</li>
               <li className="tag">EIGRP</li>
-              <li className="tag">RIPv1/v2</li>
               <li className="tag">VLAN & Trunking</li>
-              <li className="tag">STP / PVSTP</li>
+              <li className="tag">STP / RSTP / MSTP</li>
               <li className="tag">EtherChannel (LACP)</li>
+              <li className="tag">Inter-VLAN Routing</li>
+              <li className="tag">VRRP / HSRP</li>
+              <li className="tag">MPLS</li>
               <li className="tag">Subnetting</li>
             </ul>
           </div>
@@ -87,6 +92,9 @@ const Skills = () => {
               </svg>
             </div>
             <h3 className="card-title">MikroTik, Security & VPN</h3>
+            <p className="skill-card-description">
+              Subscriber access, multi-WAN resilience, and bandwidth control.
+            </p>
             <ul className="skill-tags">
               <li className="tag">Load Balancing & Failover</li>
               <li className="tag">Firewall (Filter, Layer7, DoS)</li>
@@ -95,11 +103,41 @@ const Skills = () => {
               <li className="tag">IPIP / GRE / PPP</li>
               <li className="tag">DHCP & PPPoE</li>
               <li className="tag">Queue Management</li>
+              <li className="tag">BGP Multihoming</li>
+              <li className="tag">Multi-WAN Failover</li>
+              <li className="tag">Bandwidth Queuing (PCQ)</li>
             </ul>
           </div>
 
-          {/* 3. Server Administration */}
+          {/* 3. ISP & FTTx Infrastructure */}
           <div className="skill-card animate-on-scroll" style={{ "--i": 4 }}>
+            <div className="card-icon-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="5" r="3" />
+                <circle cx="5" cy="19" r="3" />
+                <circle cx="19" cy="19" r="3" />
+                <path d="M12 8v4M7 17l3-3m7 3-3-3M8 12h8" />
+              </svg>
+            </div>
+            <h3 className="card-title">ISP &amp; FTTx Infrastructure</h3>
+            <p className="skill-card-description">
+              End-to-end ISP delivery: Edge BGP/BDIX → Core/Distribution →
+              MikroTik BRAS/PPPoE → OLT/ONU access → NOC monitoring.
+            </p>
+            <ul className="skill-tags">
+              <li className="tag">GPON & EPON</li>
+              <li className="tag">OLT (Huawei, VSOL, BDCOM)</li>
+              <li className="tag">ONU / ONT Provisioning</li>
+              <li className="tag">Optical Power (Tx/Rx dBm)</li>
+              <li className="tag">PPPoE & BRAS (MikroTik)</li>
+              <li className="tag">RADIUS / AAA</li>
+              <li className="tag">BDIX & Upstream Peering</li>
+              <li className="tag">Full ISP Architecture</li>
+            </ul>
+          </div>
+
+          {/* 4. Server Administration */}
+          <div className="skill-card animate-on-scroll" style={{ "--i": 5 }}>
             <div className="card-icon-wrapper">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <rect x="2" y="2" width="20" height="8" rx="2" />
@@ -109,36 +147,48 @@ const Skills = () => {
               </svg>
             </div>
             <h3 className="card-title">Server Administration</h3>
+            <p className="skill-card-description">
+              Hardened Linux services and containerized workloads.
+            </p>
             <ul className="skill-tags">
               <li className="tag">RHEL</li>
               <li className="tag">AlmaLinux</li>
+              <li className="tag">Ubuntu Server</li>
               <li className="tag">DNS & Mail Server</li>
               <li className="tag">Proxy & Web Server</li>
               <li className="tag">SELinux & Hardening</li>
               <li className="tag">File & Database Server</li>
+              <li className="tag">Docker & Containers</li>
             </ul>
           </div>
 
-          {/* 4. Monitoring & Hardware Diagnostics */}
-          <div className="skill-card animate-on-scroll" style={{ "--i": 5 }}>
+          {/* 5. Monitoring & Hardware */}
+          <div className="skill-card animate-on-scroll" style={{ "--i": 6 }}>
             <div className="card-icon-wrapper">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
               </svg>
             </div>
             <h3 className="card-title">Monitoring & Hardware</h3>
+            <p className="skill-card-description">
+              NOC observability, fault isolation, and network hardware health.
+            </p>
             <ul className="skill-tags">
               <li className="tag">Ping & Traceroute</li>
               <li className="tag">Network Diagnostics</li>
+              <li className="tag">Cacti</li>
+              <li className="tag">The Dude</li>
+              <li className="tag">Zabbix</li>
+              <li className="tag">SNMP (v2c/v3) & Syslog</li>
+              <li className="tag">Enterprise Switches & Routers (Cisco, BDCOM, MikroTik)</li>
               <li className="tag">CCTV (DVR / NVR)</li>
               <li className="tag">Access Control Systems</li>
               <li className="tag">BIOS & System Maintenance</li>
-              <li className="tag">Printers & Scanners</li>
             </ul>
           </div>
 
-          {/* 5. Web Design & SEO */}
-          <div className="skill-card animate-on-scroll" style={{ "--i": 6 }}>
+          {/* 6. Web & Specialization */}
+          <div className="skill-card animate-on-scroll" style={{ "--i": 7 }}>
             <div className="card-icon-wrapper">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="12" cy="12" r="10" />
@@ -147,20 +197,26 @@ const Skills = () => {
               </svg>
             </div>
             <h3 className="card-title">Web & Specialization</h3>
+            <p className="skill-card-description">
+              Web interfaces, service APIs, and network operations automation.
+            </p>
             <ul className="skill-tags">
               <li className="tag">React JS</li>
               <li className="tag">JavaScript</li>
               <li className="tag">HTML5 & CSS3</li>
               <li className="tag">Bootstrap 5</li>
-              <li className="tag">PHP & WordPress</li>
-              <li className="tag">SEO</li>
+              <li className="tag">PHP</li>
+              <li className="tag">Python</li>
+              <li className="tag">Node.js / Express</li>
+              <li className="tag">REST APIs</li>
+              <li className="tag">Network Automation & Diagnostics Tools</li>
             </ul>
           </div>
 
         </div>
 
         {/* Certifications & Training */}
-        <div className="certifications-banner animate-on-scroll" style={{ "--i": 7 }}>
+        <div className="certifications-banner animate-on-scroll" style={{ "--i": 8 }}>
           <div className="cert-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="12" cy="8" r="7" />
@@ -206,7 +262,7 @@ const Skills = () => {
           </div>
         </div>
 
-        <div className="skill-map-action animate-on-scroll" style={{ "--i": 8 }}>
+        <div className="skill-map-action animate-on-scroll" style={{ "--i": 9 }}>
           <button
             type="button"
             className="skill-map-button"

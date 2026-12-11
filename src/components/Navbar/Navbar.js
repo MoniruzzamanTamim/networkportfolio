@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./Navbar.css";
 import VisitorInfoPanel from "../VisitorInfoPanel/VisitorInfoPanel";
+import ThemeControls from "../ThemeControls/ThemeControls";
 import profileImage from "../../assets/Image/me-1.jpg";
 
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -486,7 +487,10 @@ const Navbar = () => {
             </div>
           )}
 
-          <VisitorInfoPanel />
+          <div className="navbar-utility-controls">
+            <VisitorInfoPanel />
+            <ThemeControls />
+          </div>
 
           {/* =========================
               AUTH BUTTON

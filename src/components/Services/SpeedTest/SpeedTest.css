@@ -1,10 +1,10 @@
 :root {
-  --primary-color: #3b82f6;
-  --secondary-color: #8b5cf6;
-  --text-main: #e5e7eb;
-  --text-muted: #94a3b8;
-  --bg-card: rgba(255, 255, 255, 0.04);
-  --border-color: rgba(255, 255, 255, 0.1);
+  --primary-color: var(--theme-accent);
+  --secondary-color: var(--theme-accent-hover);
+  --text-main: var(--theme-text);
+  --text-muted: var(--theme-muted);
+  --bg-card: var(--theme-card);
+  --border-color: var(--theme-border);
 }
 
 .speedtest-page {
@@ -128,8 +128,8 @@
   font-weight: 700;
   line-height: 1.1;
   margin-top: 8px;
-  color: #fff;
-  background: linear-gradient(135deg, #60a5fa, #a78bfa);
+  color: var(--theme-text);
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -154,7 +154,11 @@
 
 .graph-fill {
   height: 100%;
-  background: linear-gradient(90deg, rgba(59, 130, 246, 0.4), rgba(139, 92, 246, 0.6));
+  background: linear-gradient(
+    90deg,
+    rgba(var(--theme-accent-rgb), 0.4),
+    var(--secondary-color)
+  );
   clip-path: polygon(
     0 30%, 15% 10%, 30% 40%, 45% 48%, 60% 50%, 
     75% 52%, 90% 52%, 100% 52%, 100% 100%, 0 100%
@@ -190,8 +194,8 @@
   height: 140px;
   border-radius: 50%;
   border: 3px solid var(--primary-color);
-  background: rgba(15, 23, 42, 0.7);
-  color: #60a5fa;
+  background: var(--theme-card);
+  color: var(--primary-color);
   font-size: 18px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -205,14 +209,14 @@
 
 .test-button:hover {
   background: var(--primary-color);
-  color: #ffffff;
+  color: var(--theme-accent-contrast);
   transform: scale(1.04);
   box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
 }
 
 .test-button.running {
   background: var(--primary-color);
-  color: #ffffff;
+  color: var(--theme-accent-contrast);
   animation: pulse 1.4s infinite;
 }
 
@@ -241,7 +245,7 @@
 .provider {
   font-size: 16px;
   font-weight: 600;
-  color: #f3f4f6;
+  color: var(--text-main);
 }
 
 .ip {
@@ -284,7 +288,7 @@
 }
 
 .powered-app a {
-  color: #60a5fa;
+  color: var(--primary-color);
   font-weight: 600;
   text-decoration: none;
   padding-left: 4px;
@@ -305,10 +309,10 @@
 
 .share-buttons button {
   height: 36px;
-  border: 1px solid rgba(59, 130, 246, 0.4);
+  border: 1px solid rgba(var(--theme-accent-rgb), 0.4);
   border-radius: 18px;
-  background: rgba(59, 130, 246, 0.1);
-  color: #60a5fa;
+  background: rgba(var(--theme-accent-rgb), 0.1);
+  color: var(--primary-color);
   cursor: pointer;
   padding: 0 16px;
   font-size: 12px;
@@ -318,7 +322,7 @@
 
 .share-buttons button:hover {
   background: var(--primary-color);
-  color: #fff;
+  color: var(--theme-accent-contrast);
   border-color: var(--primary-color);
 }
 
@@ -338,6 +342,10 @@
   color: #fca5a5;
   font-size: 13px;
   border-radius: 6px;
+}
+
+:root[data-theme="light"] .error-message {
+  color: #991b1b;
 }
 
 /* MEDIA QUERIES */

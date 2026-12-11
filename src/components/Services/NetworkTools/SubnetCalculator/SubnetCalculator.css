@@ -4,8 +4,8 @@
 
 /* Main Box Container */
 .utility-box {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--theme-card);
+  border: 1px solid var(--theme-border);
   padding: 30px;
   border-radius: 12px;
   max-width: 1100px;
@@ -31,15 +31,15 @@
 
 .input-group label {
   font-size: 0.85rem;
-  color: #94a3b8;
+  color: var(--theme-muted);
   margin-bottom: 6px;
 }
 
 .input-group input,
 .input-group select {
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #ffffff;
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  color: var(--theme-text);
   padding: 10px 14px;
   border-radius: 6px;
   outline: none;
@@ -50,19 +50,19 @@
 
 .input-group input:focus,
 .input-group select:focus {
-  border-color: #00a8e8;
-  box-shadow: 0 0 0 2px rgba(0, 168, 232, 0.15);
+  border-color: var(--theme-accent);
+  box-shadow: 0 0 0 2px rgba(var(--theme-accent-rgb), 0.15);
 }
 
 .input-group select option {
-  background: #0b1120;
-  color: #ffffff;
+  background: var(--theme-surface);
+  color: var(--theme-text);
 }
 
 /* Button Styling */
 .calc-btn {
-  background: #00a8e8;
-  color: #0b1120;
+  background: var(--theme-accent);
+  color: var(--theme-accent-contrast);
   border: none;
   padding: 11px 24px;
   border-radius: 6px;
@@ -74,7 +74,7 @@
 }
 
 .calc-btn:hover {
-  background: #008cc2;
+  background: var(--theme-accent-hover);
   transform: translateY(-1px);
 }
 
@@ -89,6 +89,10 @@
   font-size: 0.88rem;
 }
 
+:root[data-theme="light"] .subnet-error {
+  color: #991b1b;
+}
+
 /* ---------------------------------------------------------
    Subnet Details Breakdown Grid
 --------------------------------------------------------- */
@@ -97,10 +101,10 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(280px, 1fr));
   gap: 12px;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--theme-surface);
   padding: 20px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--theme-border);
 }
 
 .result-row {
@@ -110,19 +114,19 @@
   gap: 15px;
   min-height: 42px;
   padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--theme-accent-rgb), 0.035);
   border-radius: 6px;
   font-size: 0.88rem;
 }
 
 .result-row span {
-  color: #94a3b8;
+  color: var(--theme-muted);
   flex-shrink: 0;
 }
 
 .result-row strong,
 .result-row code {
-  color: #00a8e8;
+  color: var(--theme-accent);
   font-size: 0.92rem;
   text-align: right;
   word-break: break-word;
@@ -138,7 +142,7 @@
 .all-networks {
   margin-top: 30px;
   padding-top: 25px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--theme-border);
 }
 
 .all-networks-header {
@@ -151,15 +155,15 @@
 
 .all-networks-header h3 {
   margin: 0;
-  color: #ffffff;
+  color: var(--theme-text);
   font-size: 1.05rem;
   font-weight: 600;
 }
 
 .all-networks-header span {
-  background: rgba(0, 168, 232, 0.12);
-  color: #00a8e8;
-  border: 1px solid rgba(0, 168, 232, 0.25);
+  background: rgba(var(--theme-accent-rgb), 0.12);
+  color: var(--theme-accent);
+  border: 1px solid rgba(var(--theme-accent-rgb), 0.25);
   padding: 5px 10px;
   border-radius: 20px;
   font-size: 0.75rem;
@@ -170,7 +174,7 @@
   max-height: 350px;
   overflow-x: auto;
   overflow-y: auto;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--theme-border);
   border-radius: 8px;
 }
 
@@ -185,12 +189,12 @@
 .network-table th,
 .network-table td {
   padding: 10px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--theme-border);
 }
 
 .network-table th {
-  background-color: rgba(0, 168, 232, 0.15);
-  color: #00a8e8;
+  background-color: rgba(var(--theme-accent-rgb), 0.15);
+  color: var(--theme-accent);
   position: sticky;
   top: 0;
   z-index: 2;
@@ -198,26 +202,26 @@
 }
 
 .network-table td {
-  color: #cbd5e1;
+  color: var(--theme-text);
   font-family: "Courier New", monospace;
 }
 
 .network-table tbody tr:nth-child(even) {
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: rgba(var(--theme-accent-rgb), 0.035);
 }
 
 .network-table tbody tr:hover {
-  background-color: rgba(0, 168, 232, 0.08);
+  background-color: rgba(var(--theme-accent-rgb), 0.08);
 }
 
 /* Active Highlight Row */
 .network-table tr.current-network {
-  background-color: rgba(0, 168, 232, 0.25) !important;
+  background-color: rgba(var(--theme-accent-rgb), 0.2) !important;
   font-weight: 600;
 }
 
 .network-table tr.current-network td {
-  color: #ffffff;
+  color: var(--theme-text);
 }
 
 .current-badge {
@@ -225,8 +229,8 @@
   margin-left: 8px;
   padding: 3px 7px;
   border-radius: 4px;
-  background: #00a8e8;
-  color: #0b1120;
+  background: var(--theme-accent);
+  color: var(--theme-accent-contrast);
   font-family: Arial, sans-serif;
   font-size: 0.65rem;
   font-weight: 700;

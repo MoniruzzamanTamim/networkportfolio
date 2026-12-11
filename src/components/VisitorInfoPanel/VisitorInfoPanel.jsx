@@ -283,7 +283,9 @@ const VisitorInfoPanel = () => {
           <circle cx="12" cy="12" r="9" />
           <path d="M3.5 12h17M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
         </svg>
-        <span className="visitor-info-trigger__label">Visitor info</span>
+        <span className="visitor-info-trigger__tooltip" role="tooltip">
+          Visitor Information
+        </span>
       </button>
 
       {isOpen && (

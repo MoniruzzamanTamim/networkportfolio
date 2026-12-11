@@ -7,12 +7,12 @@
   background:
     radial-gradient(
       circle at 50% 0%,
-      rgba(34, 211, 238, 0.08),
+      rgba(var(--theme-accent-rgb), 0.08),
       transparent 45%
     ),
-    #050816;
+    var(--theme-background);
 
-  color: #ffffff;
+  color: var(--theme-text);
 
   overflow: hidden;
 }
@@ -47,7 +47,7 @@
 }
 
 .edu-label {
-  color: #22d3ee;
+  color: var(--theme-accent);
 
   font-size: 13px;
 
@@ -59,7 +59,7 @@
 .edu-title {
   margin: 0;
 
-  color: #ffffff;
+  color: var(--theme-text);
 
   font-size: 48px;
 
@@ -75,7 +75,7 @@
 
   margin: 0;
 
-  color: #94a3b8;
+  color: var(--theme-muted);
 
   font-size: 18px;
 
@@ -118,13 +118,13 @@
 
   box-sizing: border-box;
 
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--theme-border);
 
   border-radius: 16px;
 
   overflow: hidden;
 
-  background: rgba(15, 23, 42, 0.65);
+  background: var(--theme-card);
 
   backdrop-filter: blur(10px);
 
@@ -150,7 +150,7 @@
   background:
     linear-gradient(
       135deg,
-      rgba(34, 211, 238, 0.06),
+      rgba(var(--theme-accent-rgb), 0.06),
       transparent 60%
     );
 
@@ -177,9 +177,9 @@
   background:
     linear-gradient(
       90deg,
-      #22d3ee,
-      #3b82f6,
-      #8b5cf6
+      var(--theme-accent),
+      var(--theme-accent-hover),
+      var(--theme-accent)
     );
 
   opacity: 0;
@@ -190,7 +190,7 @@
 .edu-card:hover {
   transform: translateY(-8px);
 
-  border-color: #22d3ee;
+  border-color: var(--theme-accent);
 
   box-shadow:
     0 20px 50px rgba(0, 0, 0, 0.3);
@@ -221,11 +221,11 @@
 
   border-radius: 8px;
 
-  background: #22d3ee;
+  background: var(--theme-accent);
 
-  color: #050816;
+  color: var(--theme-accent-contrast);
 
-  border: 1px solid #22d3ee;
+  border: 1px solid var(--theme-accent);
 
   font-size: 12px;
 
@@ -239,17 +239,17 @@
 }
 
 .training-badge {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--theme-surface);
 
-  color: #cbd5e1;
+  color: var(--theme-muted);
 
-  border-color: #475569;
+  border-color: var(--theme-border);
 }
 
 .edu-card:hover .training-badge {
-  color: #22d3ee;
+  color: var(--theme-accent);
 
-  border-color: #22d3ee;
+  border-color: var(--theme-accent);
 }
 
 /* =========================
@@ -275,7 +275,7 @@
 .edu-card-title {
   margin: 0;
 
-  color: #ffffff;
+  color: var(--theme-text);
 
   font-size: 24px;
 
@@ -291,7 +291,7 @@
 .edu-card-org {
   margin: 0;
 
-  color: #94a3b8;
+  color: var(--theme-muted);
 
   font-size: 16px;
 
@@ -311,7 +311,7 @@
 
   gap: 8px;
 
-  color: #22d3ee;
+  color: var(--theme-accent);
 
   font-size: 14px;
 

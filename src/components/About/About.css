@@ -1,6 +1,6 @@
 .about-section {
-  background: #050816;
-  color: #fff;
+  background: var(--theme-background);
+  color: var(--theme-text);
   font-family: var(--font-family-Quicksand);
   display: flex;
   flex-direction: column;

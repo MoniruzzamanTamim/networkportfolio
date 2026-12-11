@@ -1,6 +1,6 @@
 .portfolio-footer {
-   background: #050816;
-  color: #fff;
+  background: var(--theme-background);
+  color: var(--theme-text);
   font-family: Arial, Helvetica, sans-serif;
   padding: 80px 24px 32px;
   width: 100%;

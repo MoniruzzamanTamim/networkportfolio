@@ -2,6 +2,74 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
+
+@property --theme-background {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #050816;
+}
+
+@property --theme-surface {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0b1220;
+}
+
+@property --theme-card {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1c2541;
+}
+
+@property --theme-text {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f8fafc;
+}
+
+@property --theme-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #94a3b8;
+}
+
+@property --theme-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #22d3ee;
+}
+
+@property --theme-accent-hover {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0891b2;
+}
+
+@property --theme-accent-contrast {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0b1120;
+}
+
+@property --theme-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #334155;
+}
+
+:root {
+  transition:
+    --theme-background 350ms ease,
+    --theme-surface 350ms ease,
+    --theme-card 350ms ease,
+    --theme-text 350ms ease,
+    --theme-muted 350ms ease,
+    --theme-accent 350ms ease,
+    --theme-accent-hover 350ms ease,
+    --theme-accent-contrast 350ms ease,
+    --theme-border 350ms ease;
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -33,6 +101,9 @@ body,
 
 body {
   min-height: 100vh;
+  background-color: var(--theme-background);
+  color: var(--theme-text);
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 img,
@@ -54,19 +125,25 @@ textarea {
   --font-family-secondary: "Inter", sans-serif;
   --font-family-Quicksand: "Quicksand", sans-serif;
 
-  /* Color Palette */
-  --bg-dark: #0b132b;
-  --bg-card: #1c2541;
-  --primary-accent: #00a8e8;
-  --primary-accent-hover: #007EA7;
-
-  /* Text Colors */
-  --text-main: #ffffff;
-  --text-muted: #a0aab8;
-
-  /* UI & Borders */
-  --border-cyan: #00a8e8;
-  --border-muted: #334155;
+  /* Shared theme palette */
+  --theme-background: #050816;
+  --theme-surface: #0b1220;
+  --theme-card: #1c2541;
+  --theme-text: #f8fafc;
+  --theme-muted: #94a3b8;
+  --theme-accent: #22d3ee;
+  --theme-accent-hover: #0891b2;
+  --theme-accent-contrast: #0b1120;
+  --theme-accent-rgb: 34, 211, 238;
+  --theme-border: #334155;
+  --bg-dark: var(--theme-background);
+  --bg-card: var(--theme-card);
+  --primary-accent: var(--theme-accent);
+  --primary-accent-hover: var(--theme-accent-hover);
+  --text-main: var(--theme-text);
+  --text-muted: var(--theme-muted);
+  --border-cyan: var(--theme-accent);
+  --border-muted: var(--theme-border);
 
   /* Editor Panel Colors */
   --editor-bg: #ffffff;
@@ -74,16 +151,36 @@ textarea {
   --button-publish: #6c5ce7;
 
   /* Component aliases */
-  --landing-background: var(--bg-dark);
-  --landing-foreground: var(--bg-card);
-  --landing-primary: var(--primary-accent);
-  --landing-secondary: var(--primary-accent-hover);
-  --landing-text: var(--text-main);
-  --landing-text-muted: var(--text-muted);
+  --landing-background: var(--theme-background);
+  --landing-foreground: var(--theme-card);
+  --landing-primary: var(--theme-accent);
+  --landing-secondary: var(--theme-accent-hover);
+  --landing-text: var(--theme-text);
+  --landing-text-muted: var(--theme-muted);
   --landing-font-family-primary: var(--font-family-primary);
   --landing-font-family-secondary: var(--font-family-secondary);
   --landing-font-family-special: var(--font-family-secondary);
-  --landing-gradient-primary: linear-gradient(135deg, #00a8e8, #007ea7);
+  --landing-gradient-primary: linear-gradient(135deg, var(--theme-accent), var(--theme-accent-hover));
   --landing-radius-lg: 16px;
   --landing-radius-full: 9999px;
+}
+
+:root[data-theme="light"] {
+  --theme-background: #dce2e9;
+  --theme-surface: #e3e8ee;
+  --theme-card: #e9edf2;
+  --theme-text: #1e293b;
+  --theme-muted: #475569;
+  --theme-accent: #0369a1;
+  --theme-accent-hover: #075985;
+  --theme-accent-contrast: #ffffff;
+  --theme-accent-rgb: 3, 105, 161;
+  --theme-border: #b3bfcc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  body {
+    transition: none;
+  }
 }

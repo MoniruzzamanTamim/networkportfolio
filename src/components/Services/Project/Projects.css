@@ -1,5 +1,5 @@
 #projects{
-  background-color: #050816;
+  background-color: var(--theme-background);
 }
 .projects-section {
 

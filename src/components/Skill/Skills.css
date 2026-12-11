@@ -3,8 +3,8 @@
   padding: 96px 24px;
   overflow: hidden;
 
-  background: #050816;
-  color: #ffffff;
+  background: var(--theme-background);
+  color: var(--theme-text);
 }
 
 .skills-container {
@@ -35,7 +35,7 @@
 }
 
 .skills-label {
-  color: #22d3ee;
+  color: var(--theme-accent);
 
   font-size: 13px;
   font-weight: 700;
@@ -46,7 +46,7 @@
 .skills-title {
   margin: 0;
 
-  color: #ffffff;
+  color: var(--theme-text);
 
   font-size: 48px;
   font-weight: 700;
@@ -60,7 +60,7 @@
 
   margin: 0;
 
-  color: #94a3b8;
+  color: var(--theme-muted);
 
   font-size: 18px;
   line-height: 1.6;
@@ -75,8 +75,7 @@
 
   display: grid;
 
-  grid-template-columns:
-    repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 
   gap: 32px;
 }
@@ -95,9 +94,9 @@
 
   padding: 32px;
 
-  background: #0b1220;
+  background: var(--theme-card);
 
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--theme-border);
 
   border-radius: 16px;
 
@@ -122,9 +121,9 @@
 
   background: linear-gradient(
     90deg,
-    #22d3ee,
-    #3b82f6,
-    #8b5cf6
+    var(--theme-accent),
+    var(--theme-accent-hover),
+    var(--theme-accent)
   );
 
   opacity: 0;
@@ -135,7 +134,7 @@
 .skill-card:hover {
   transform: translateY(-8px);
 
-  border-color: #22d3ee;
+  border-color: var(--theme-accent);
 
   box-shadow:
     0 20px 50px rgba(0, 0, 0, 0.3);
@@ -159,11 +158,11 @@
 
   border-radius: 12px;
 
-  background: rgba(34, 211, 238, 0.1);
+  background: rgba(var(--theme-accent-rgb), 0.1);
 
-  color: #22d3ee;
+  color: var(--theme-accent);
 
-  border: 1px solid rgba(34, 211, 238, 0.15);
+  border: 1px solid rgba(var(--theme-accent-rgb), 0.15);
 }
 
 .card-icon-wrapper svg {
@@ -187,10 +186,19 @@
 .card-title {
   margin: 0;
 
-  color: #ffffff;
+  color: var(--theme-text);
 
   font-size: 23px;
   font-weight: 600;
+}
+
+.skill-card-description {
+  margin: -12px 0 0;
+
+  color: var(--theme-muted);
+
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 /* =========================
@@ -217,11 +225,11 @@
 
   border-radius: 8px;
 
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--theme-surface);
 
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--theme-border);
 
-  color: #94a3b8;
+  color: var(--theme-muted);
 
   font-size: 13px;
 
@@ -229,9 +237,9 @@
 }
 
 .skill-card:hover .tag {
-  color: #22d3ee;
+  color: var(--theme-accent);
 
-  border-color: rgba(34, 211, 238, 0.2);
+  border-color: rgba(var(--theme-accent-rgb), 0.2);
 }
 
 /* =========================
@@ -251,12 +259,12 @@
   background:
     linear-gradient(
       135deg,
-      rgba(34, 211, 238, 0.08),
-      rgba(59, 130, 246, 0.08),
-      rgba(139, 92, 246, 0.08)
+      rgba(var(--theme-accent-rgb), 0.08),
+      rgba(var(--theme-accent-rgb), 0.05),
+      rgba(var(--theme-accent-rgb), 0.08)
     );
 
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--theme-border);
 
   border-radius: 16px;
 
@@ -264,7 +272,7 @@
 }
 
 .certifications-banner:hover {
-  border-color: #22d3ee;
+  border-color: var(--theme-accent);
 }
 
 /* Centered action that opens the interactive roadmap. */
@@ -281,10 +289,10 @@
   gap: 14px;
   min-width: 220px;
   padding: 14px 20px;
-  border: 1px solid rgba(34, 211, 238, 0.55);
+  border: 1px solid rgba(var(--theme-accent-rgb), 0.55);
   border-radius: 8px;
-  background: #050816;
-  color: #f8fafc;
+  background: var(--theme-background);
+  color: var(--theme-text);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -292,14 +300,14 @@
 }
 
 .skill-map-button:hover {
-  border-color: #22d3ee;
-  color: #22d3ee;
+  border-color: var(--theme-accent);
+  color: var(--theme-accent);
   transform: translateY(-2px);
 }
 
 .skill-map-button-icon,
 .skill-map-button-arrow {
-  color: #22d3ee;
+  color: var(--theme-accent);
   font-size: 1.15rem;
   line-height: 1;
 }
@@ -310,7 +318,7 @@
   inset: 0;
   overflow: auto;
   padding: 40px 20px;
-  background: rgba(2, 6, 23, 0.86);
+  background: color-mix(in srgb, var(--theme-background) 86%, transparent);
   backdrop-filter: blur(6px);
   animation: skill-map-fade-in 220ms ease-out both;
 }
@@ -320,9 +328,9 @@
   min-height: calc(100vh - 80px);
   margin: 0 auto;
   padding: 24px;
-  border: 1px solid rgba(34, 211, 238, 0.25);
+  border: 1px solid rgba(var(--theme-accent-rgb), 0.25);
   border-radius: 12px;
-  background: #020617;
+  background: var(--theme-surface);
   transform-origin: top center;
   animation: skill-map-panel-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
   padding: 100px 40px 40px;
@@ -371,11 +379,11 @@
 
   border-radius: 50%;
 
-  background: #050816;
+  background: var(--theme-background);
 
-  border: 2px solid rgba(34, 211, 238, 0.25);
+  border: 2px solid rgba(var(--theme-accent-rgb), 0.25);
 
-  color: #22d3ee;
+  color: var(--theme-accent);
 }
 
 .cert-icon svg {
@@ -406,7 +414,7 @@
 .cert-title {
   margin: 0;
 
-  color: #ffffff;
+  color: var(--theme-text);
 
   font-size: 24px;
 
@@ -433,11 +441,11 @@
   background:
     linear-gradient(
       135deg,
-      #22d3ee,
-      #3b82f6
+      var(--theme-accent),
+      var(--theme-accent-hover)
     );
 
-  color: #050816;
+  color: var(--theme-accent-contrast);
 
   font-size: 13px;
 
@@ -520,6 +528,12 @@
 
   .cert-tags {
     justify-content: center;
+  }
+}
+
+@media (max-width: 960px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

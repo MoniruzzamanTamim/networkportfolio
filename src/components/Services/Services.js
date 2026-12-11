@@ -5,10 +5,11 @@ import SpeedTest from './SpeedTest/SpeedTest';
 import './Services.css';
 import ISPINFORMATION from './NetworkTools/ISPINFORMATION/ISPINFORMATION';
 import MacVendor from './NetworkTools/MacVendor/MacVendor';
+import DataUnitConverter from './NetworkTools/DataUnitConverter';
 
 
 const Services = () => {
-  // Active tab state: 'services' | 'subnet' | 'ispinfo'
+  // Active tab state selects the visible service or network utility.
   const [activeTab, setActiveTab] = useState('services');
 
   return (
@@ -46,6 +47,12 @@ const Services = () => {
         >
           MAC Vendor Lookup
         </button>
+        <button
+          className={`tool-tab-btn ${activeTab === 'unitconverter' ? 'active' : ''}`}
+          onClick={() => setActiveTab('unitconverter')}
+        >
+          Unit Converter
+        </button>
       </div>
 
       {/* Tab Content Display */}
@@ -53,8 +60,9 @@ const Services = () => {
         {activeTab === 'services' && <Project />}
         {activeTab === 'subnet' && <SubnetCalculator />}
         {activeTab === 'ispinfo' && <ISPINFORMATION />}
-        {activeTab === 'MacVendor' && <MacVendor/>}
-        {activeTab === 'speedtest' && <SpeedTest/>}
+        {activeTab === 'MacVendor' && <MacVendor />}
+        {activeTab === 'speedtest' && <SpeedTest />}
+        {activeTab === 'unitconverter' && <DataUnitConverter />}
       </div>
     </div>
   );

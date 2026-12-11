@@ -5,8 +5,8 @@
 .network-tools-wrapper,
 .tools-section {
   padding: 60px 20px;
-  background-color: #0b1120;
-  color: #ffffff;
+  background-color: var(--theme-background);
+  color: var(--theme-text);
 }
 
 .tools-container {
@@ -25,7 +25,7 @@
 }
 
 .tools-label {
-  color: #00a8e8;
+  color: var(--theme-accent);
   font-weight: 600;
   letter-spacing: 1.5px;
   font-size: 0.85rem;
@@ -36,11 +36,11 @@
   font-size: 2.2rem;
   margin: 10px 0;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--theme-text);
 }
 
 .tools-subtitle {
-  color: #94a3b8;
+  color: var(--theme-muted);
   max-width: 600px;
   margin: 0 auto;
   font-size: 0.95rem;
@@ -64,7 +64,7 @@
 .tool-tab-btn {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #94a3b8;
+  color: var(--theme-muted);
   padding: 12px 26px;
   border-radius: 8px;
   cursor: pointer;
@@ -75,17 +75,17 @@
 }
 
 .tool-tab-btn:hover {
-  color: #ffffff;
-  border-color: rgba(0, 168, 232, 0.4);
-  background: rgba(0, 168, 232, 0.08);
+  color: var(--theme-text);
+  border-color: rgba(var(--theme-accent-rgb), 0.4);
+  background: rgba(var(--theme-accent-rgb), 0.08);
 }
 
 .tool-tab-btn.active {
-  background: #00a8e8;
-  color: #0b1120;
-  border-color: #00a8e8;
+  background: var(--theme-accent);
+  color: var(--theme-accent-contrast);
+  border-color: var(--theme-accent);
   font-weight: 600;
-  box-shadow: 0 0 16px rgba(0, 168, 232, 0.35);
+  box-shadow: 0 0 16px rgba(var(--theme-accent-rgb), 0.35);
 }
 
 /* Tab Switching Animation */
@@ -125,7 +125,7 @@
 
 .service-card:hover {
   transform: translateY(-5px);
-  border-color: #00a8e8;
+  border-color: var(--theme-accent);
 }
 
 .service-icon {
@@ -136,11 +136,11 @@
 .service-card h3 {
   font-size: 1.15rem;
   margin-bottom: 10px;
-  color: #ffffff;
+  color: var(--theme-text);
 }
 
 .service-card p {
-  color: #94a3b8;
+  color: var(--theme-muted);
   font-size: 0.9rem;
   line-height: 1.5;
 }
