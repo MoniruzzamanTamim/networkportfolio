@@ -89,11 +89,11 @@ section#skill-roadmap {
 /* Keep the complete center column above side connectors. */
 .center-node-wrapper {
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
   left: 50%;
-  width: 260px;
+  width: 0;
   pointer-events: none;
-  transform: translateX(-50%);
   z-index: 10;
 }
 
@@ -101,7 +101,7 @@ section#skill-roadmap {
 .main-node {
   position: absolute;
   top: 0;
-  left: 50%;
+  left: 0;
   align-self: center;
   display: flex;
   align-items: center;
@@ -124,12 +124,6 @@ section#skill-roadmap {
 
 .main-node:not([data-align]) {
   position: static;
-}
-
-/* Legacy per-section offsets */
-.Introduction{
-  top: 150px !important;
-  position: absolute;
 }
 
 .main-node.Building-a-Network {
@@ -167,11 +161,6 @@ section#skill-roadmap {
 .main-node.OSI-MODEL.OSI-MODEL-group.OSI-MODEL-middle {
     position: absolute;
 }
-.main-node.Subnetting.subnetting-group {
-    position: absolute;
-    top: 1980px;
-}
-
 .section-box.routing-group.routing-right {
     margin-top: 144px;
 }
