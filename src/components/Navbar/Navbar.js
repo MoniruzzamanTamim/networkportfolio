@@ -462,6 +462,15 @@ const Navbar = () => {
                   Cacti
                 </Link>
                 <Link
+                  to="/premium/netbox-ipam"
+                  onClick={handlePremiumClick}
+                >
+                  <span className="premium-icon">
+                    🗂️
+                  </span>
+                  NetBox IPAM
+                </Link>
+                <Link
                   to="/premium/skill-map"
                   onClick={handlePremiumClick}
                 >

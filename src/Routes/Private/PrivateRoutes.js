@@ -9,6 +9,7 @@ import SpeedTestPage from "../../components/Services/SpeedTest/SpeedTest";
 import BDIXSpeedTestPage from "../../components/Services/SpeedTest/WithBackendServer";
 import SNMPPage from "../../Premium-Component/SNMPServer/SNMPServer";
 import CactiPage from "../../Premium-Component/CactiInstallation/CactiInstallation";
+import NetBoxIPManagement from "../../Premium-Component/netboxipManagement/netboxip-management";
 import SkillMapPage from "../../components/Skill/SkillRoadmap/SkillRoadmap";
 import ProfilePage from "../../Pages/Profile/Profile";
 import AdminRegistrationRequestsPage from "../../Pages/AdminRegistrationRequests/AdminRegistrationRequests";
@@ -97,6 +98,14 @@ const PrivateRoutes = () => (
       element={
         <ProtectedPage>
           <CactiPage />
+        </ProtectedPage>
+      }
+    />
+    <Route
+      path="/premium/netbox-ipam"
+      element={
+        <ProtectedPage>
+          <NetBoxIPManagement />
         </ProtectedPage>
       }
     />
