@@ -120,7 +120,7 @@ export default function Step8WindowsActivate() {
             নতুন CMD / স্ক্রিপ্ট মেনু থেকে যাচাই করুন
           </h3>
           <p className="ws-download-step-desc">
-            নতুন উইন্ডো আসলে নির্দেশনা অনুযায়ী অপশন সিলেক্ট করুন এবং শেষে <strong>Settings > System > Activation</strong>-এ গিয়ে Windows Activated কি না নিশ্চিত করুন।
+            নতুন উইন্ডো আসলে নির্দেশনা অনুযায়ী অপশন সিলেক্ট করুন এবং শেষে <strong>Settings &gt; System &gt; Activation</strong>-এ গিয়ে Windows Activated কি না নিশ্চিত করুন।
           </p>
 
           <figure style={{ margin: '0 0 14px 0' }}>
