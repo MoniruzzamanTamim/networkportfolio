@@ -442,6 +442,17 @@ const Navbar = () => {
                   BDIX Speed Test
                 </Link>
 
+
+                <Link
+                  to="/premium/windowssetup"
+                  onClick={handlePremiumClick}
+                >
+                  <span className="premium-icon">
+                    🪟
+                  </span>
+                  Windows Setup
+                </Link>
+
                 <Link
                   to="/premium/snmp"
                   onClick={handlePremiumClick}
