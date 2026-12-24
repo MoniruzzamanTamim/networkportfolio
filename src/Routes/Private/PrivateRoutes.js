@@ -10,6 +10,7 @@ import BDIXSpeedTestPage from "../../components/Services/SpeedTest/WithBackendSe
 import SNMPPage from "../../Premium-Component/SNMPServer/SNMPServer";
 import CactiPage from "../../Premium-Component/CactiInstallation/CactiInstallation";
 import WindowsSetup from "../../Premium-Component/WindowsSetup/WindowsSetup";
+import PcInfo from "../../Premium-Component/pcInfo/pcInfo";
 
 import NetBoxIPManagement from "../../Premium-Component/netboxipManagement/netboxip-management";
 import SkillMapPage from "../../components/Skill/SkillRoadmap/SkillRoadmap";
@@ -117,6 +118,14 @@ const PrivateRoutes = () => (
       element={
         <ProtectedPage>
           <WindowsSetup />
+        </ProtectedPage>
+      }
+    />
+    <Route
+      path="/premium/pcinfo"
+      element={
+        <ProtectedPage>
+          <PcInfo />
         </ProtectedPage>
       }
     />

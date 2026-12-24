@@ -454,6 +454,16 @@ const Navbar = () => {
                 </Link>
 
                 <Link
+                  to="/premium/pcinfo"
+                  onClick={handlePremiumClick}
+                >
+                  <span className="premium-icon">
+                    💻
+                  </span>
+                  PCInfo
+                </Link>
+
+                <Link
                   to="/premium/snmp"
                   onClick={handlePremiumClick}
                 >
