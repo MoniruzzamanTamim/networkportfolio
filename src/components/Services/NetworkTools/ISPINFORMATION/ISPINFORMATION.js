@@ -66,8 +66,8 @@ const ISPINFORMATION = () => {
 
     fetchIpInfo();
 }, []);
-    if (loading) return <div style={{ padding: '30px', color: '#fff', textAlign: 'center' }}>Loading IP Details...</div>;
-    if (error) return <div style={{ padding: '30px', color: '#ff6b6b', textAlign: 'center' }}>{error}</div>;
+    if (loading) return <div style={{ padding: '30px', color: 'var(--text-main)', textAlign: 'center' }}>Loading IP Details...</div>;
+    if (error) return <div style={{ padding: '30px', color: 'var(--color-danger)', textAlign: 'center' }}>{error}</div>;
 
     const lat = ipData?.lat || 23.8103;
     const lon = ipData?.lon || 90.4125;

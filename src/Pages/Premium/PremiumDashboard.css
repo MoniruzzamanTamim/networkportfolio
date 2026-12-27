@@ -16,10 +16,10 @@
   position: absolute;
   inset: 0;
   opacity: 0.32;
-  background-image: linear-gradient(rgba(var(--theme-accent-rgb), 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(var(--theme-accent-rgb), 0.07) 1px, transparent 1px);
+  background-image:   linear-gradient(rgba(var(--theme-accent-rgb), 0.07) 1px, var(--color-transparent) 1px),
+  linear-gradient(90deg, rgba(var(--theme-accent-rgb), 0.07) 1px, var(--color-transparent) 1px);
   background-size: 72px 72px;
-  mask-image: linear-gradient(to bottom, black, transparent 78%);
+  mask-image: linear-gradient(to bottom, var(--text-main), var(--color-transparent) 78%);
   pointer-events: none;
 }
 
@@ -181,7 +181,7 @@
 .premium-tool:hover {
   padding-right: 16px;
   padding-left: 16px;
-  background: rgba(84, 214, 210, 0.06);
+  background: rgba(var(--theme-accent-rgb), 0.06);
 }
 
 .premium-tool__number {

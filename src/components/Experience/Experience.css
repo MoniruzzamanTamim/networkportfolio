@@ -109,8 +109,8 @@
     linear-gradient(
       to bottom,
       var(--theme-accent),
-      #3b82f6,
-      #8b5cf6
+      var(--color-primary),
+      var(--color-primary-hover)
     );
 
   z-index: 1;
@@ -194,7 +194,7 @@
   transform: scale(1.2);
 
   box-shadow:
-    0 0 20px rgba(34, 211, 238, 0.6);
+    var(--shadow-glow);
 }
 
 .timeline-item:hover
@@ -251,7 +251,7 @@
     linear-gradient(
       to bottom,
       var(--theme-accent),
-      #3b82f6
+      var(--color-primary)
     );
 
   opacity: 0;
@@ -265,7 +265,7 @@
   transform: translateY(-4px);
 
   box-shadow:
-    0 20px 45px rgba(0, 0, 0, 0.3);
+    var(--shadow-card);
 }
 
 .timeline-content:hover::before {

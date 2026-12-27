@@ -66,10 +66,10 @@
   width: 8px;
   height: 8px;
 
-  background: #22c55e;
+  background: var(--color-secondary);
   border-radius: 50%;
 
-  box-shadow: 0 0 10px #22c55e;
+  box-shadow: var(--shadow-glow);
 
   animation: pulse 2s infinite;
 }
@@ -236,7 +236,7 @@
       circle,
       rgba(var(--theme-accent-rgb), 0.25),
       rgba(var(--theme-accent-rgb), 0.15),
-      transparent 70%
+      var(--color-transparent) 70%
     );
 
   filter: blur(45px);
@@ -271,7 +271,7 @@
   object-fit: cover;
 
   box-shadow:
-    0 25px 60px rgba(var(--theme-accent-rgb), 0.25);
+    var(--shadow-glow);
 
   transition: transform 0.5s ease;
 }
@@ -303,7 +303,7 @@
 
   backdrop-filter: blur(12px);
 
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-card);
 }
 
 .experience-card span {
@@ -344,7 +344,7 @@
 
   backdrop-filter: blur(12px);
 
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-card);
 }
 
 .network-card small {
@@ -360,7 +360,7 @@
 
   margin-top: 3px;
 
-  color: #22c55e;
+  color: var(--color-secondary);
 
   font-size: 12px;
 }
@@ -375,18 +375,18 @@
 
   border-radius: 8px;
 
-  background: rgba(34, 197, 94, 0.1);
+  background: rgba(var(--theme-secondary-rgb), 0.1);
 }
 
 .network-icon span {
   width: 9px;
   height: 9px;
 
-  background: #22c55e;
+  background: var(--color-secondary);
 
   border-radius: 50%;
 
-  box-shadow: 0 0 12px #22c55e;
+  box-shadow: var(--shadow-glow);
 
   animation: pulse 2s infinite;
 }

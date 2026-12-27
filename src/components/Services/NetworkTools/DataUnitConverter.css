@@ -5,7 +5,7 @@
   border: 1px solid var(--theme-border);
   border-radius: 16px;
   background: var(--theme-card);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  box-shadow: var(--shadow-card);
 }
 
 .data-unit-header {

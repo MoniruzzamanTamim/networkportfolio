@@ -36,7 +36,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #fff;
+  color: var(--text-main);
   font-size: 20px;
   font-weight: 700;
   background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
@@ -65,7 +65,7 @@
   border: 1px solid var(--border-color);
   border-radius: 20px;
   padding: 36px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -91,12 +91,12 @@
   min-height: 105px;
   padding: 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--theme-text-rgb), 0.02);
   transition: background 0.25s ease;
 }
 
 .stat-box:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--theme-text-rgb), 0.05);
 }
 
 .stat-title {
@@ -120,7 +120,7 @@
   align-items: center;
   font-size: 11px;
   color: var(--primary-color);
-  background: rgba(59, 130, 246, 0.15);
+  background: rgba(var(--theme-accent-rgb), 0.15);
 }
 
 .stat-value {
@@ -204,14 +204,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+  box-shadow: var(--shadow-glow);
 }
 
 .test-button:hover {
   background: var(--primary-color);
   color: var(--theme-accent-contrast);
   transform: scale(1.04);
-  box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+  box-shadow: var(--shadow-glow);
 }
 
 .test-button.running {
@@ -221,9 +221,9 @@
 }
 
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.6); }
-  70% { box-shadow: 0 0 0 22px rgba(59, 130, 246, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(var(--theme-accent-rgb), 0.6); }
+  70% { box-shadow: 0 0 0 22px rgba(var(--theme-accent-rgb), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--theme-accent-rgb), 0); }
 }
 
 .test-status {
@@ -337,15 +337,11 @@
 .error-message {
   margin-top: 15px;
   padding: 12px 16px;
-  background: rgba(239, 68, 68, 0.12);
-  border-left: 4px solid #ef4444;
-  color: #fca5a5;
+  background: rgba(var(--theme-danger-rgb), 0.12);
+  border-left: 4px solid var(--color-danger);
+  color: var(--color-danger);
   font-size: 13px;
   border-radius: 6px;
-}
-
-:root[data-theme="light"] .error-message {
-  color: #991b1b;
 }
 
 /* MEDIA QUERIES */

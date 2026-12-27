@@ -1,7 +1,7 @@
 .snmp-page {
   min-height: 100vh;
-  background: #0b1120;
-  color: #e5e7eb;
+  background: var(--bg-main);
+  color: var(--text-main);
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -14,16 +14,16 @@
 
 .snmp-hero {
   padding: 80px 0;
-  background: linear-gradient(135deg, #0f172a, #111827);
-  border-bottom: 1px solid #1e293b;
+  background: linear-gradient(135deg, var(--bg-card-hover), var(--bg-card));
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .snmp-badge {
   display: inline-block;
   padding: 7px 14px;
   border-radius: 20px;
-  background: #1e293b;
-  color: #38bdf8;
+  background: var(--bg-card-hover);
+  color: var(--color-primary);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -32,13 +32,13 @@
 .snmp-hero h1 {
   margin: 20px 0 12px;
   font-size: 48px;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .snmp-hero p {
   max-width: 700px;
   line-height: 1.8;
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: 17px;
 }
 
@@ -51,8 +51,8 @@
 
 .snmp-info-grid div {
   padding: 20px;
-  background: #111827;
-  border: 1px solid #1e293b;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
 }
 
@@ -60,43 +60,43 @@
 .config-card span {
   display: block;
   margin-bottom: 7px;
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
 .snmp-info-grid strong,
 .config-card strong {
-  color: #f8fafc;
+  color: var(--text-main);
 }
 
 /* Sections */
 
 .snmp-section {
   padding: 55px 0;
-  border-bottom: 1px solid #1e293b;
+  border-bottom: 1px solid var(--border-subtle);
   position: relative;
 }
 
 .snmp-section h2 {
   margin-bottom: 20px;
-  color: #ffffff;
+  color: var(--text-main);
   font-size: 30px;
 }
 
 .snmp-section h3 {
   margin-top: 30px;
   margin-bottom: 12px;
-  color: #38bdf8;
+  color: var(--color-primary);
 }
 
 .snmp-section p {
   line-height: 1.8;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .step-number {
   margin-bottom: 12px;
-  color: #38bdf8;
+  color: var(--color-primary);
   font-size: 14px;
   font-weight: bold;
   letter-spacing: 2px;
@@ -107,8 +107,8 @@
 .code-wrapper {
   margin: 18px 0;
   overflow-x: auto;
-  background: #020617;
-  border: 1px solid #1e293b;
+  background: var(--bg-main);
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
 }
 
@@ -119,7 +119,7 @@
 }
 
 .code-wrapper code {
-  color: #e2e8f0;
+  color: var(--text-muted);
   font-family: "Courier New", monospace;
   font-size: 14px;
   line-height: 1.8;
@@ -134,7 +134,7 @@
 .snmp-table {
   width: 100%;
   border-collapse: collapse;
-  background: #111827;
+  background: var(--bg-card);
   border-radius: 12px;
   overflow: hidden;
 }
@@ -143,20 +143,20 @@
 .snmp-table td {
   padding: 16px;
   text-align: left;
-  border-bottom: 1px solid #1e293b;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .snmp-table th {
-  background: #1e293b;
-  color: #ffffff;
+  background: var(--bg-card-hover);
+  color: var(--text-main);
 }
 
 .snmp-table td {
-  color: #cbd5e1;
+  color: var(--text-muted);
 }
 
 .snmp-table td:last-child {
-  color: #38bdf8;
+  color: var(--color-primary);
   font-family: monospace;
 }
 
@@ -168,16 +168,16 @@
   margin-top: 25px;
   padding: 20px;
   border-radius: 12px;
-  background: #111827;
-  border: 1px solid #1e293b;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
 }
 
 .snmp-warning strong {
-  color: #fbbf24;
+  color: var(--color-warning);
 }
 
 .snmp-success strong {
-  color: #22c55e;
+  color: var(--color-secondary);
 }
 
 .snmp-security h3 {
@@ -194,8 +194,8 @@
 
 .config-card > div {
   padding: 22px;
-  background: #111827;
-  border: 1px solid #1e293b;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
 }
 
@@ -204,17 +204,17 @@
 .architecture {
   text-align: center;
   padding: 35px;
-  background: #111827;
-  border: 1px solid #1e293b;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 16px;
 }
 
 .arch-server {
   display: inline-block;
   padding: 25px 40px;
-  border: 1px solid #38bdf8;
+  border: 1px solid var(--color-primary);
   border-radius: 12px;
-  background: #0f172a;
+  background: var(--bg-card);
 }
 
 .arch-server h3 {
@@ -228,7 +228,7 @@
 .arch-line {
   margin: 18px;
   font-size: 25px;
-  color: #38bdf8;
+  color: var(--color-primary);
 }
 
 .arch-interfaces {
@@ -239,24 +239,24 @@
 
 .arch-interfaces > div {
   padding: 25px;
-  background: #0f172a;
-  border: 1px solid #334155;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
 }
 
 .arch-interfaces h4 {
   margin: 0 0 10px;
-  color: #38bdf8;
+  color: var(--color-primary);
   font-size: 20px;
 }
 
 .arch-interfaces p {
   font-family: monospace;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .arch-interfaces span {
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .monitoring-tools {
@@ -268,10 +268,10 @@
 
 .monitoring-tools div {
   padding: 15px 25px;
-  background: #0f172a;
-  border: 1px solid #334155;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
-  color: #e2e8f0;
+  color: var(--text-main);
 }
 
 /* Checklist */
@@ -287,10 +287,10 @@
   gap: 12px;
   align-items: center;
   padding: 16px;
-  background: #111827;
-  border: 1px solid #1e293b;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
-  color: #cbd5e1;
+  color: var(--text-muted);
 }
 
 .checklist input {
@@ -303,16 +303,16 @@
 .snmp-footer {
   padding: 40px 20px;
   text-align: center;
-  background: #020617;
+  background: var(--bg-main);
 }
 
 .snmp-footer p {
   margin: 0 0 8px;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .snmp-footer span {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 13px;
 }
 

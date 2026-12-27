@@ -92,7 +92,7 @@
   border: 1px solid var(--theme-border);
   border-radius: 24px;
   backdrop-filter: blur(12px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-card);
 }
 
 /* =========================
@@ -161,7 +161,7 @@
 
 .form-input::placeholder,
 .form-textarea::placeholder {
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .form-input:focus,
@@ -227,11 +227,11 @@
 
 .submit-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(34, 211, 238, 0.25);
+  box-shadow: var(--shadow-glow);
 }
 
 .submit-button.success {
-  background: #22c55e;
+  background: var(--color-secondary);
   color: var(--theme-text);
 }
 
@@ -385,7 +385,7 @@ a.info-value:hover {
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-  color: #22c55e;
+  color: var(--color-secondary);
   fill: none;
   stroke: currentColor;
   stroke-width: 2;

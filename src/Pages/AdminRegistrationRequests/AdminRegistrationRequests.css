@@ -1,12 +1,12 @@
 .registration-admin {
-  --admin-ink: #edf5f8;
-  --admin-muted: #93a4b7;
-  --admin-cyan: #54d6d2;
-  --admin-line: rgba(255, 255, 255, 0.12);
+  --admin-ink: var(--text-main);
+  --admin-muted: var(--text-muted);
+  --admin-cyan: var(--color-primary);
+  --admin-line: var(--border-subtle);
   position: relative;
   min-height: calc(100vh - 64px);
   overflow: hidden;
-  background: #09131c;
+  background: var(--bg-main);
   color: var(--admin-ink);
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
 }
@@ -16,10 +16,10 @@
   inset: 0;
   opacity: 0.25;
   background-image:
-    linear-gradient(rgba(84, 214, 210, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(84, 214, 210, 0.07) 1px, transparent 1px);
+    linear-gradient(rgba(var(--theme-accent-rgb), 0.07) 1px, var(--color-transparent) 1px),
+    linear-gradient(90deg, rgba(var(--theme-accent-rgb), 0.07) 1px, var(--color-transparent) 1px);
   background-size: 72px 72px;
-  mask-image: linear-gradient(to bottom, black, transparent 82%);
+  mask-image: linear-gradient(to bottom, var(--text-main), var(--color-transparent) 82%);
   pointer-events: none;
 }
 
@@ -85,7 +85,7 @@
 .registration-admin__card {
   margin-top: 28px;
   border: 1px solid var(--admin-line);
-  background: rgba(12, 26, 37, 0.94);
+  background: var(--bg-card);
 }
 
 .registration-admin__card-heading {
@@ -112,9 +112,9 @@
 
 .registration-admin__card-heading button {
   padding: 8px 11px;
-  border: 1px solid rgba(84, 214, 210, 0.3);
+  border: 1px solid var(--border-accent);
   border-radius: 7px;
-  background: rgba(84, 214, 210, 0.08);
+  background: rgba(var(--theme-accent-rgb), 0.08);
   color: var(--admin-cyan);
   font-size: 0.75rem;
   cursor: pointer;
@@ -159,9 +159,9 @@
   height: 42px;
   flex: 0 0 42px;
   place-items: center;
-  border: 1px solid rgba(84, 214, 210, 0.35);
+  border: 1px solid var(--border-accent);
   border-radius: 50%;
-  background: rgba(84, 214, 210, 0.11);
+  background: rgba(var(--theme-accent-rgb), 0.11);
   color: var(--admin-cyan);
   font-weight: 700;
 }
@@ -174,7 +174,7 @@
 
 .registration-admin__request-info p {
   margin: 4px 0;
-  color: #c2d0dc;
+  color: var(--text-muted);
   font-size: 0.78rem;
   overflow-wrap: anywhere;
 }
@@ -200,19 +200,19 @@
 }
 
 .registration-admin__status.is-pending {
-  color: #f2c66d;
+  color: var(--color-primary-hover);
 }
 
 .registration-admin__status.is-approved {
-  color: #6ee7b7;
+  color: var(--color-secondary);
 }
 
 .registration-admin__status.is-rejected {
-  color: #fda4af;
+  color: var(--color-danger);
 }
 
 .registration-admin__status.is-invitation_failed {
-  color: #fdba74;
+  color: var(--color-primary-hover);
 }
 
 .registration-admin__approve,
@@ -226,23 +226,23 @@
 }
 
 .registration-admin__approve {
-  border-color: rgba(84, 214, 210, 0.3);
-  background: rgba(84, 214, 210, 0.12);
-  color: #67e8f9;
+  border-color: var(--border-accent);
+  background: rgba(var(--theme-accent-rgb), 0.12);
+  color: var(--color-primary);
 }
 
 .registration-admin__reject {
-  border-color: rgba(251, 113, 133, 0.22);
-  background: rgba(251, 113, 133, 0.08);
-  color: #fda4af;
+  border-color: var(--color-danger);
+  background: rgba(var(--theme-danger-rgb), 0.08);
+  color: var(--color-danger);
 }
 
 .registration-admin__approve:hover:not(:disabled) {
-  background: rgba(84, 214, 210, 0.2);
+  background: rgba(var(--theme-accent-rgb), 0.2);
 }
 
 .registration-admin__reject:hover:not(:disabled) {
-  background: rgba(251, 113, 133, 0.14);
+  background: rgba(var(--theme-danger-rgb), 0.14);
 }
 
 .registration-admin__approve:disabled,
@@ -255,18 +255,18 @@
 .registration-admin__notice {
   margin: 18px 0 -12px;
   padding: 12px 14px;
-  border: 1px solid rgba(251, 113, 133, 0.25);
+  border: 1px solid var(--color-danger);
   border-radius: 8px;
-  background: rgba(159, 18, 57, 0.13);
-  color: #fda4af;
+  background: rgba(var(--theme-danger-rgb), 0.13);
+  color: var(--color-danger);
   font-size: 0.8rem;
   line-height: 1.5;
 }
 
 .registration-admin__notice {
-  border-color: rgba(52, 211, 153, 0.25);
-  background: rgba(6, 95, 70, 0.16);
-  color: #6ee7b7;
+  border-color: var(--color-secondary);
+  background: rgba(var(--theme-secondary-rgb), 0.16);
+  color: var(--color-secondary);
 }
 
 @media (max-width: 700px) {

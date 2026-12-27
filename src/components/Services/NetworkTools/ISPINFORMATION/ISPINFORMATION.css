@@ -1,8 +1,8 @@
 /* src/components/ISPINFORMATION/ISPINFORMATION.css */
 
 .isp-container {
-    background-color: #1d436c;
-    color: #ffffff;
+    background-color: var(--bg-card);
+    color: var(--text-main);
     padding: 30px;
     border-radius: 4px;
     display: flex;
@@ -28,15 +28,15 @@
 
 .isp-section-title {
     font-size: 14px;
-    color: #d1e3f3;
+    color: var(--text-muted);
     margin-bottom: 8px;
 }
 
 .isp-card {
-    background-color: #2b527c;
+    background-color: var(--bg-card-hover);
     border-radius: 4px;
     padding: 12px 16px;
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-card);
 }
 
 .isp-row {
@@ -48,11 +48,11 @@
 }
 
 .isp-border-top {
-    border-top: 1px solid #33597b;
+    border-top: 1px solid var(--border-subtle);
 }
 
 .isp-help-icon {
-    background-color: #3a6693;
+    background-color: var(--color-primary-hover);
     border-radius: 50%;
     padding: 1px 6px;
     font-size: 11px;
@@ -88,26 +88,26 @@
 }
 
 .isp-hide-btn {
-    background-color: #ff3b30;
-    color: #ffffff;
+    background-color: var(--color-danger);
+    color: var(--text-main);
     border: none;
     border-radius: 4px;
     padding: 14px 20px;
     font-weight: bold;
     font-size: 14px;
     cursor: pointer;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    box-shadow: var(--shadow-card);
     width: 100%;
     max-width: 260px;
     transition: background-color 0.2s ease-in-out;
 }
 
 .isp-hide-btn:hover {
-    background-color: #e03126;
+    background-color: var(--btn-primary-hover);
 }
 
 .isp-link {
-    color: #8ac4ff;
+    color: var(--color-primary);
     font-size: 13px;
     margin-top: 10px;
     text-decoration: underline;
@@ -115,7 +115,7 @@
 }
 
 .isp-map-container {
-    background-color: #ffffff;
+    background-color: var(--bg-card);
     padding: 4px;
     border-radius: 4px;
 }

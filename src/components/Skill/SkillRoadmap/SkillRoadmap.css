@@ -23,24 +23,24 @@ section#skill-roadmap {
   font-size: 2.2rem;
   margin-bottom: 40px;
   text-align: center;
-  color: #ffffff;
+  color: var(--text-main);
 }
 
 .roadmap-close {
   display: block;
   margin: -24px auto 24px;
   padding: 8px 14px;
-  border: 1px solid #64748b;
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
-  background: #1e293b;
-  color: #e2e8f0;
+  background: var(--bg-card);
+  color: var(--text-main);
   cursor: pointer;
   font: inherit;
 }
 
 .roadmap-close:hover {
-  border-color: #facc15;
-  color: #facc15;
+  border-color: var(--border-accent);
+  color: var(--color-primary);
 }
 
 /* Main roadmap row */
@@ -80,7 +80,7 @@ section#skill-roadmap {
     bottom: 0;
     left: 50%;
     width: 5px;
-    background-color: #3b82f6;
+    background-color: var(--color-primary);
     transform: translateX(-50%);
     z-index: 1;
     
@@ -110,13 +110,13 @@ section#skill-roadmap {
   max-width: 260px;
   text-align: center;
   transform: translate(-50%, -50%);
-  background-color: #facc15;
-  color: #000000;
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
   padding: 10px 24px;
   font-weight: bold;
   border-radius: 6px;
-  border: 2px solid #ca8a04;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+  border: 2px solid var(--btn-primary-hover);
+  box-shadow: var(--shadow-card);
   font-size: 1rem;
   white-space: nowrap;
   z-index: 99;
@@ -127,7 +127,7 @@ section#skill-roadmap {
 }
 
 .main-node.Building-a-Network {
-    background: #ffffff;
+    background: var(--bg-card);
     position: absolute;
     top: 28%;
 }
@@ -198,13 +198,13 @@ section#skill-roadmap {
 /* Main side panels */
 .section-box {
   position: relative;
-  border: 2px solid #334155;
+  border: 2px solid var(--border-subtle);
   border-radius: 12px;
   padding: 15px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  background-color: #1e293b;
+  background-color: var(--bg-card);
   width: 100%;
   max-width: 380px;
   z-index: 3;
@@ -213,7 +213,7 @@ section#skill-roadmap {
 .box-title {
   font-size: 0.95rem;
   font-weight: bold;
-  color: #cbd5e1;
+  color: var(--text-muted);
   text-align: center;
   margin-bottom: 5px;
 }
@@ -233,15 +233,15 @@ section#skill-roadmap {
 }
 
 .roadmap-item {
-  background-color: #fde047;
-  color: #000000;
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
   text-align: center;
   padding: 8px 10px;
   border-radius: 6px;
   font-weight: 600;
   font-size: 0.85rem;
-  border: 1px solid #ca8a04;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  border: 1px solid var(--btn-primary-hover);
+  box-shadow: var(--shadow-card);
 }
 
 .full-width {
@@ -270,7 +270,7 @@ section#skill-roadmap {
   position: absolute;
   top: 50%;
   width: 150px;
-  border-top: 4px dotted #3b82f6;
+  border-top: 4px dotted var(--color-primary);
   content: "";
   z-index: 0;
   pointer-events: none;
@@ -334,7 +334,7 @@ section#skill-roadmap {
 .nat-pat-separator {
     width: 6px;
     height: 40px;
-    background-image: radial-gradient(#3b82f6 40%, transparent 40%);
+    background-image: radial-gradient(var(--color-primary) 40%, var(--color-transparent) 40%);
     background-size: 6px 10px;
     background-repeat: repeat-y;
     border: none;

@@ -44,7 +44,9 @@ const compressProfilePhoto = (file) =>
           throw new Error("The browser could not prepare the selected image.");
         }
 
-        context.fillStyle = "#fff";
+        context.fillStyle = getComputedStyle(document.documentElement)
+          .getPropertyValue("--btn-primary-text")
+          .trim();
         context.fillRect(0, 0, canvas.width, canvas.height);
         context.drawImage(image, 0, 0, canvas.width, canvas.height);
 

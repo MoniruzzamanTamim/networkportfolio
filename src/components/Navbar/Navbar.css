@@ -213,7 +213,7 @@ section[id] {
   border-radius: 10px;
 
   box-shadow:
-    0 15px 35px rgba(0, 0, 0, 0.35);
+    var(--shadow-card);
 
   opacity: 0;
   visibility: hidden;
@@ -327,7 +327,7 @@ section[id] {
 }
 
 .navbar-login-button:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(var(--theme-text-rgb), 0.08);
 
   transform: translateY(-1px);
 }
@@ -353,12 +353,12 @@ section[id] {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.03em;
-  box-shadow: 0 7px 22px rgba(var(--theme-accent-rgb), 0.2);
+  box-shadow: var(--shadow-glow);
 }
 
 .navbar-login-button--premium:hover {
   background: linear-gradient(135deg, var(--theme-accent-hover), var(--theme-accent));
-  box-shadow: 0 9px 28px rgba(var(--theme-accent-rgb), 0.32);
+  box-shadow: var(--shadow-glow);
   transform: translateY(-2px);
 }
 
@@ -391,7 +391,7 @@ section[id] {
 .navbar-account-menu.is-open .navbar-account-trigger {
   border-color: rgba(var(--theme-accent-rgb), 0.72);
   background: rgba(var(--theme-accent-rgb), 0.16);
-  box-shadow: 0 0 20px rgba(var(--theme-accent-rgb), 0.12);
+  box-shadow: var(--shadow-glow);
 }
 
 .navbar-account-avatar {
@@ -433,9 +433,9 @@ section[id] {
   border: 1px solid rgba(var(--theme-accent-rgb), 0.35);
   border-radius: 14px;
   background:
-    radial-gradient(ellipse at 100% 0, rgba(var(--theme-accent-rgb), 0.12), transparent 45%),
+    radial-gradient(ellipse at 100% 0, rgba(var(--theme-accent-rgb), 0.12), var(--color-transparent) 45%),
     var(--theme-card);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+  box-shadow: var(--shadow-card);
   animation: navbar-account-enter 160ms ease-out;
 }
 
@@ -517,12 +517,12 @@ section[id] {
 .navbar-account-dropdown__logout {
   border-top: 1px solid rgba(148, 163, 184, 0.13);
   border-radius: 0 0 9px 9px;
-  color: #fda4af !important;
+  color: var(--color-danger) !important;
 }
 
 .navbar-account-dropdown__logout:hover {
-  background: rgba(244, 63, 94, 0.11) !important;
-  color: #fecdd3 !important;
+  background: rgba(var(--theme-danger-rgb), 0.11) !important;
+  color: var(--color-danger) !important;
 }
 
 .navbar-account-dropdown__profile > span,
@@ -535,7 +535,7 @@ section[id] {
 }
 
 .navbar-account-dropdown__logout > span {
-  color: #fb7185;
+  color: var(--color-danger);
 }
 
 @keyframes navbar-account-enter {

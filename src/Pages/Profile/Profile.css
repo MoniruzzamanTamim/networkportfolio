@@ -1,12 +1,12 @@
 .account-profile {
-  --profile-ink: #f5f7f2;
-  --profile-muted: #93a2b3;
-  --profile-line: rgba(255, 255, 255, 0.12);
-  --profile-cyan: #54d6d2;
+  --profile-ink: var(--text-main);
+  --profile-muted: var(--text-muted);
+  --profile-line: var(--border-subtle);
+  --profile-cyan: var(--color-primary);
   position: relative;
   min-height: calc(100vh - 64px);
   overflow: hidden;
-  background: #09131c;
+  background: var(--bg-main);
   color: var(--profile-ink);
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
 }
@@ -16,10 +16,10 @@
   inset: 0;
   opacity: 0.28;
   background-image:
-    linear-gradient(rgba(84, 214, 210, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(84, 214, 210, 0.07) 1px, transparent 1px);
+    linear-gradient(rgba(var(--theme-accent-rgb), 0.07) 1px, var(--color-transparent) 1px),
+    linear-gradient(90deg, rgba(var(--theme-accent-rgb), 0.07) 1px, var(--color-transparent) 1px);
   background-size: 72px 72px;
-  mask-image: linear-gradient(to bottom, black, transparent 82%);
+  mask-image: linear-gradient(to bottom, var(--text-main), var(--color-transparent) 82%);
   pointer-events: none;
 }
 
@@ -72,7 +72,7 @@
   gap: 9px;
   flex: 0 0 auto;
   padding: 10px 13px;
-  border: 1px solid rgba(84, 214, 210, 0.28);
+  border: 1px solid var(--border-accent);
   color: var(--profile-cyan);
   font-size: 0.72rem;
   letter-spacing: 0.06em;
@@ -83,15 +83,15 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 12px rgba(52, 211, 153, 0.5);
+  background: var(--color-secondary);
+  box-shadow: var(--shadow-glow);
 }
 
 .account-profile__card {
   margin-top: 30px;
   border: 1px solid var(--profile-line);
-  background: rgba(12, 26, 37, 0.92);
-  box-shadow: 0 22px 65px rgba(0, 0, 0, 0.2);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
 }
 
 .account-profile__identity {
@@ -101,8 +101,8 @@
   padding: 30px;
   border-bottom: 1px solid var(--profile-line);
   background:
-    radial-gradient(ellipse at 0 0, rgba(84, 214, 210, 0.1), transparent 55%),
-    rgba(8, 19, 30, 0.65);
+    radial-gradient(ellipse at 0 0, rgba(var(--theme-accent-rgb), 0.1), var(--color-transparent) 55%),
+    var(--bg-main);
 }
 
 .account-profile__photo-actions {
@@ -132,9 +132,9 @@
   justify-content: center;
   min-height: 36px;
   padding: 8px 12px;
-  border: 1px solid rgba(84, 214, 210, 0.3);
+  border: 1px solid var(--border-accent);
   border-radius: 8px;
-  background: rgba(84, 214, 210, 0.1);
+  background: rgba(var(--theme-accent-rgb), 0.1);
   color: var(--profile-cyan);
   font: inherit;
   font-size: 0.74rem;
@@ -147,8 +147,8 @@
 .account-profile__save-button:hover:not(:disabled),
 .account-profile__form button:hover:not(:disabled),
 .account-profile__password-form > button:hover:not(:disabled) {
-  border-color: rgba(84, 214, 210, 0.65);
-  background: rgba(84, 214, 210, 0.18);
+  border-color: var(--color-primary);
+  background: rgba(var(--theme-accent-rgb), 0.18);
 }
 
 .account-profile__save-button:disabled,
@@ -167,17 +167,17 @@
   width: 92px;
   height: 92px;
   flex: 0 0 92px;
-  border: 2px solid rgba(84, 214, 210, 0.72);
+  border: 2px solid var(--color-primary);
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 0 0 6px rgba(84, 214, 210, 0.08);
+  box-shadow: var(--shadow-glow);
 }
 
 .account-profile__avatar--initials {
   display: grid;
   place-items: center;
-  background: #0c2531;
-  color: #67e8f9;
+  background: var(--bg-card-hover);
+  color: var(--color-primary);
   font-size: 2rem;
   font-weight: 700;
 }
@@ -214,7 +214,7 @@
 .account-profile__form label,
 .account-profile__email-field label,
 .account-profile__password-form label {
-  color: #cbd9e5;
+  color: var(--text-muted);
   font-size: 0.76rem;
   font-weight: 600;
 }
@@ -230,10 +230,10 @@
   width: 100%;
   min-width: 0;
   padding: 11px 12px;
-  border: 1px solid rgba(148, 163, 184, 0.23);
+  border: 1px solid var(--border-subtle);
   border-radius: 8px;
   outline: none;
-  background: rgba(3, 10, 20, 0.6);
+  background: var(--bg-main);
   color: var(--profile-ink);
   font: inherit;
   font-size: 0.82rem;
@@ -242,7 +242,7 @@
 .account-profile__input-action input:focus,
 .account-profile__password-form input:focus {
   border-color: var(--profile-cyan);
-  box-shadow: 0 0 0 3px rgba(84, 214, 210, 0.1);
+  box-shadow: var(--shadow-glow);
 }
 
 .account-profile__email-field input {
@@ -264,7 +264,7 @@
   margin-top: 20px;
   padding: 26px 30px 30px;
   border: 1px solid var(--profile-line);
-  background: rgba(12, 26, 37, 0.92);
+  background: var(--bg-card);
 }
 
 .account-profile__password-card .account-profile__section-heading {
@@ -288,25 +288,25 @@
   grid-column: 1 / -1;
   justify-self: end;
   min-width: 150px;
-  background: linear-gradient(120deg, #0e7490, #0891b2);
-  color: #ecfeff;
+  background: linear-gradient(120deg, var(--color-primary), var(--color-primary-hover));
+  color: var(--text-main);
 }
 
 .account-profile__feedback {
   margin: 20px 0 -10px;
   padding: 12px 14px;
-  border: 1px solid rgba(52, 211, 153, 0.25);
+  border: 1px solid var(--color-secondary);
   border-radius: 8px;
-  background: rgba(6, 95, 70, 0.16);
-  color: #6ee7b7;
+  background: rgba(var(--theme-secondary-rgb), 0.16);
+  color: var(--color-secondary);
   font-size: 0.8rem;
   line-height: 1.5;
 }
 
 .account-profile__feedback.is-error {
-  border-color: rgba(251, 113, 133, 0.25);
-  background: rgba(159, 18, 57, 0.13);
-  color: #fda4af;
+  border-color: var(--color-danger);
+  background: rgba(var(--theme-danger-rgb), 0.13);
+  color: var(--color-danger);
 }
 
 .account-profile__section-heading {
@@ -329,7 +329,7 @@
 
 .account-profile__badge {
   padding: 7px 10px;
-  border: 1px solid rgba(84, 214, 210, 0.2);
+  border: 1px solid var(--border-accent);
   border-radius: 999px;
   color: var(--profile-cyan);
   font-size: 0.68rem;

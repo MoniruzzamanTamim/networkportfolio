@@ -89,7 +89,7 @@ export default function Step8WindowsActivate() {
               flexWrap: 'wrap',
               padding: '10px 12px',
               borderRadius: '8px',
-              border: '1px solid rgba(255,255,255,0.15)',
+              border: '1px solid var(--border-subtle)',
               marginBottom: '12px',
             }}
           >
