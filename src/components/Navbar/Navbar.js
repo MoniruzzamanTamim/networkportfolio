@@ -9,10 +9,18 @@ import { useAuth } from "../../Auth/AuthContext";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [premiumOpen, setPremiumOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [activeLink, setActiveLink] = useState("#home");
   const accountMenuRef = useRef(null);
+
+  useEffect(() => {
+    const updateNavbarOnScroll = () => setIsScrolled(window.scrollY > 20);
+    updateNavbarOnScroll();
+    window.addEventListener("scroll", updateNavbarOnScroll, { passive: true });
+    return () => window.removeEventListener("scroll", updateNavbarOnScroll);
+  }, []);
 
   const { user, profile, logout } = useAuth();
 
@@ -249,7 +257,7 @@ const Navbar = () => {
 
   return (
     <nav
-      className="portfolio-navbar"
+      className={`portfolio-navbar${isScrolled ? " is-scrolled" : ""}`}
       aria-label="Main Navigation"
     >
       <div className="navbar-container">

@@ -1,5 +1,5 @@
 .portfolio-navbar  {
-  background: var(--theme-background);
+  background: transparent;
   color: var(--theme-text);
   font-family: Arial, Helvetica, sans-serif;
   padding: 16px 24px;
@@ -10,11 +10,17 @@
   top: 0;
   left: 0;
   z-index: 1000;
+  transition: background-color 220ms ease, box-shadow 220ms ease;
+}
+
+.portfolio-navbar.is-scrolled {
+  background: var(--theme-background);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
 /* Navbar logo */
 .portfolio-navbar a {
-  background: var(--theme-background);
+  background: transparent;
   color: var(--theme-text);
   font-family: 'Inter', Helvetica, sans-serif;
   transition: color 0.3s ease;

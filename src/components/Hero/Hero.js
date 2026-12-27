@@ -1,8 +1,21 @@
 import "./Hero.css";
+import heroBackgroundVideo from "../../assets/video/hero-bg-datacenter-loop.mp4";
 
 const Hero = () => {
   return (
     <section id="home" className="hero-section">
+      <video
+        className="hero-background-video"
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-hidden="true"
+      >
+        <source src={heroBackgroundVideo} type="video/mp4" />
+      </video>
+      <div className="hero-background-overlay" aria-hidden="true"></div>
+
       <div className="hero-container">
 
         <div className="hero-content">
